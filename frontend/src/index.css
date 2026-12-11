@@ -1,0 +1,41 @@
+:root {
+  --grafit: #1b1d21;
+  --merah: #d62828;
+  --baja: #e4e7eb;
+  --garis: #cfd4da;
+  --abu: #5f6872;
+  --kartu: #ffffff;
+  --font-judul: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --font-isi: 'Public Sans', 'Segoe UI', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-isi);
+  color: var(--grafit);
+  background: var(--baja);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-judul);
+  margin: 0;
+  line-height: 1.1;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--merah);
+  outline-offset: 2px;
+}
