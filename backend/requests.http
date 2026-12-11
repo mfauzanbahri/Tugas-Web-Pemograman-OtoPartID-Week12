@@ -1,0 +1,78 @@
+### Uji endpoint dengan ekstensi REST Client (VS Code)
+### Jalankan backend dulu: npm run start:dev
+@baseUrl = http://localhost:3000
+
+### 1. Registrasi akun baru (password di-hash dengan bcrypt di database)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "nama": "Budi Santoso",
+  "email": "budi@otopartid.com",
+  "password": "password123"
+}
+
+### 2. Login dan dapatkan accessToken
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "fauzan@otopartid.com",
+  "password": "rahasia123"
+}
+
+### Simpan token dari response login di atas
+@token = {{login.response.body.accessToken}}
+
+### 3. Uji endpoint privat TANPA token -> 401 Unauthorized
+GET {{baseUrl}}/spareparts
+
+### 4. Uji endpoint privat dengan token TIDAK VALID -> 401 Unauthorized
+GET {{baseUrl}}/spareparts
+Authorization: Bearer token-tidak-valid
+
+### 5. Ambil profil pengguna yang sedang login (pakai Bearer token)
+GET {{baseUrl}}/auth/profile
+Authorization: Bearer {{token}}
+
+### 6. GET semua sparepart (pakai Bearer token)
+GET {{baseUrl}}/spareparts
+Authorization: Bearer {{token}}
+
+### 7. POST tambah sparepart baru (pakai Bearer token)
+POST {{baseUrl}}/spareparts
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nama": "Kampas Rem Belakang",
+  "merek": "Federal",
+  "kategori": "Rem",
+  "kendaraan": "Yamaha NMAX",
+  "harga": 65000,
+  "toko": "Toko Motor Sejahtera"
+}
+
+### 8. PATCH ubah sparepart id 1 (pakai Bearer token)
+PATCH {{baseUrl}}/spareparts/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "harga": 52000,
+  "tersedia": false
+}
+
+### 9. DELETE hapus sparepart id 2 (pakai Bearer token)
+DELETE {{baseUrl}}/spareparts/2
+Authorization: Bearer {{token}}
+
+### 10. Uji rate limiting login (kirim request ini > 5 kali dalam 1 menit -> 429 Too Many Requests)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "fauzan@otopartid.com",
+  "password": "password-salah"
+}
